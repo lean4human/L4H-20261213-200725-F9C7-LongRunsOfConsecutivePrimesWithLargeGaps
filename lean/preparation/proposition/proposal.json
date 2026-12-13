@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c_1,c_2>0$ be arbitrary real constants.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ (c₁ c₂ : ℝ), 0 < c₁ → 0 < c₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every sufficiently large real number $x$",
+      "id": "eventual-cutoff",
+      "lean_fragment": "∃ X : ℝ, ∀ x : ℝ, X ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a consecutive run is a block in the increasing sequence of all primes.",
+      "id": "consecutive-block",
+      "lean_fragment": "let p : ℕ → ℕ := Nat.nth Nat.Prime\n∀ (c₁ c₂ : ℝ), 0 < c₁ → 0 < c₂ →\n  ∃ X : ℝ, ∀ x : ℝ, X ≤ x →\n    ∃ m k : ℕ, c₁ * Real.log x < (k : ℝ) ∧\n      (∀ i : Fin k, (p (m + i.val) : ℝ) ≤ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "more than $c_1\\log x$ consecutive primes",
+      "id": "strict-length",
+      "lean_fragment": "∃ m k : ℕ, c₁ * Real.log x < (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consecutive primes at most $x$",
+      "id": "inclusive-prime-cutoff",
+      "lean_fragment": "(∀ i : Fin k, (p (m + i.val) : ℝ) ≤ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the larger minus the smaller of any two distinct primes in the run is greater than $c_2^2$",
+      "id": "strict-pairwise-gaps",
+      "lean_fragment": "∀ i j : Fin k, i.val < j.val →\n        c₂ ^ 2 < (p (m + j.val) : ℝ) - (p (m + i.val) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63ebb230a5afba6b8cea975c434e842121ee4c95",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the order of the quantifiers and specifies a consecutive block by its starting index and length. Its proof or negation would answer the question for arbitrary prescribed positive length coefficients and gap thresholds.",
+      "credit": "Paul Erdős posed the full question in Some problems on the distribution of prime numbers, page seven. His earlier paper on Brun’s method proves the case of a sufficiently small length coefficient depending on the gap threshold. Marco Cugiani gave related lower bounds for prime chains. The Formal Conjectures authors recorded the statements for the full question and the small coefficient case in Lean.",
+      "motivation": "For a fixed positive gap threshold, how long can a block of consecutive primes at or below a cutoff be? Erdős asked whether the longest such block eventually exceeds every positive multiple of the natural logarithm of the cutoff.",
+      "statement": "For every sufficiently large real number $x$, do there exist more than $c_1\\log x$ consecutive primes at most $x$ such that the larger minus the smaller of any two distinct primes in the run is greater than $c_2^2$?",
+      "title": "Erdős Problem 238 on Long Runs of Consecutive Primes with Large Gaps"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定各个量词的顺序，并用起始索引和长度指定连续素数串。证明或否证该命题即可回答关于任意预先指定的正长度系数与正间距阈值的原问。",
+      "credit": "保罗·埃尔德什在《关于素数分布的若干问题》第七页提出完整问题。他早先关于布伦方法的论文证明了长度系数依间距阈值取得足够小时的情形。马尔科·库贾尼给出了相关素数链的长度下界。Formal Conjectures 作者组在 Lean 中记录了完整命题和小系数变体。",
+      "motivation": "固定一个正间距阈值后，截点以内的合格连续素数串能有多长？埃尔德什问，最长合格串能否最终超过截点自然对数的任意预先指定的正倍数。",
+      "statement": "对每个充分大的实数 $x$，是否都存在一段由超过 $c_1\\log x$ 个素数组成的连续素数串，其中每个素数都不超过 $x$，且串中任取两个不同的素数，较大者减较小者都严格大于 $c_2^2$？",
+      "title": "埃尔德什第 238 题：间距超过给定阈值的长连续素数串"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-200725-F9C7-LongRunsOfConsecutivePrimesWithLargeGaps",
+  "review_scope": {
+    "boundary_cases": "两处严格下界均排除等号，素数的截点约束允许等号。门槛可任意提高，足以排除非正截点及零项或一项的见证。",
+    "correspondence": {
+      "conclusion": "存在一个块，项数严格大于给定系数乘以自然对数，全串不超过截点，且较晚项与较早项之差严格大于第二参数的平方。",
+      "correspondence": "索引用阈值本身，冻结目标用平方。正数平方与取正平方根给出双向对应。固定 Formal Conjectures 用相邻差，利用递增及差的求和即可双向推出全部有序对条件。其 atTop 最终量词等价于存在实数门槛。",
+      "definitions": "连续素数串是全体素数递增枚举中的连续有限块。Lean 用 Nat.nth Nat.Prime、自然数起始索引及 Fin k 表达该块，用 Real.log 表达自然对数。",
+      "hypotheses": "长度系数和间距参数为独立任取的正实数。充分大门槛可依赖两参数，实数截点越过门槛后可重新选择块。",
+      "reviewer": "site-review-v1kCEaS8Sa9NNG3Pd-IhwFGnKOgGpi1WU7XPRNNots8",
+      "scope": "审核对象是一个闭合 Prop。证明须涵盖任意正参数对和整个充分大尾部。否证须找出同一对正参数，使任意实门槛以上均存在一个截点，届时每段连续素数串都违反至少一项要求。",
+      "source_statement": "埃尔德什 1955 年《Some problems on the distribution of prime numbers》印刷第 7 页脚注区前以 One final problem 开头的末段。对任给的两个常数和每个充分大的截点，问能否找到长度严格超出所给对数下界且两两间距严格超过第二常数平方的连续素数串。"
+    },
+    "dependencies": "目标的数学对象由 Mathlib 提供。冻结声明直接定义闭合命题。正式 Lean 验证结论由题仓 CI 的提交对应回执给出。",
+    "domains": "系数、阈值的平方根、截点和门槛属于实数。素数、起点和项数属于自然数，串内位置属于 Fin k。比较截点、长度乘积和间距时使用实数。",
+    "nonvacuity": "对正系数，长度下界随截点无界增长，截点之后的块不能充作见证。只给定有限个截点或一个小系数均无法覆盖原定量词。",
+    "preparer": "site-publication-63ebb230a5afba6b8cea975c434e842121ee4c95",
+    "reviewer": "site-review-v1kCEaS8Sa9NNG3Pd-IhwFGnKOgGpi1WU7XPRNNots8",
+    "source_sha256": "bd62d7099066bf64caba655899e338ba39fb560bd08240185d2485dce0a32f58",
+    "target_digest": "9c4cd7565f713ce2186232fcdede4a99ad24afd881d2e3e027c48aa6408a7a99"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some problems on the distribution of prime numbers, printed page 7, the final problem before the footnotes. The related references are in footnote 21 on page 8.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proved the small-coefficient case in Theorem 3 of On some applications of Brun’s method. Marco Cugiani gave related chain bounds in Theorem D of Nuovi Risultati sulle « Catene » di Numeri Primi. The Formal Conjectures authors recorded the full proposition and the small-coefficient variant in Lean.",
+    "revision": "63ebb230a5afba6b8cea975c434e842121ee4c95",
+    "sha256": "bd62d7099066bf64caba655899e338ba39fb560bd08240185d2485dce0a32f58"
+  },
+  "source_digest": "bd62d7099066bf64caba655899e338ba39fb560bd08240185d2485dce0a32f58",
+  "sources": {
+    "README.md": {
+      "sha256": "bd62d7099066bf64caba655899e338ba39fb560bd08240185d2485dce0a32f58"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet p : ℕ → ℕ := Nat.nth Nat.Prime\n∀ (c₁ c₂ : ℝ), 0 < c₁ → 0 < c₂ →\n  ∃ X : ℝ, ∀ x : ℝ, X ≤ x →\n    ∃ m k : ℕ, c₁ * Real.log x < (k : ℝ) ∧\n      (∀ i : Fin k, (p (m + i.val) : ℝ) ≤ x) ∧\n      ∀ i j : Fin k, i.val < j.val →\n        c₂ ^ 2 < (p (m + j.val) : ℝ) - (p (m + i.val) : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "9c4cd7565f713ce2186232fcdede4a99ad24afd881d2e3e027c48aa6408a7a99"
+  },
+  "target_id": "proposition"
+}
