@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9c4cd7565f713ce2186232fcdede4a99ad24afd881d2e3e027c48aa6408a7a99",
-      "source": {
-        "revision": "63ebb230a5afba6b8cea975c434e842121ee4c95",
-        "path": "README.md",
-        "sha256": "bd62d7099066bf64caba655899e338ba39fb560bd08240185d2485dce0a32f58",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some problems on the distribution of prime numbers, printed page 7, the final problem before the footnotes. The related references are in footnote 21 on page 8.",
-        "prior_credit": "Paul Erdős proved the small-coefficient case in Theorem 3 of On some applications of Brun’s method. Marco Cugiani gave related chain bounds in Theorem D of Nuovi Risultati sulle « Catene » di Numeri Primi. The Formal Conjectures authors recorded the full proposition and the small-coefficient variant in Lean."
-      },
       "reading": {
         "en": {
           "statement": "For every sufficiently large real number $x$, do there exist more than $c_1\\log x$ consecutive primes at most $x$ such that the larger minus the smaller of any two distinct primes in the run is greater than $c_2^2$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 238 题：间距超过给定阈值的长连续素数串",
           "value": "固定任一正间距阈值后，题目询问最长合格素数串的长度除以截点的自然对数是否趋于无穷。形式化保留了原问中长度系数可事先任意指定的要求。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两处严格下界均排除等号，素数的截点约束允许等号。门槛可任意提高，足以排除非正截点及零项或一项的见证。",
+        "correspondence": {
+          "conclusion": "存在一个块，项数严格大于给定系数乘以自然对数，全串不超过截点，且较晚项与较早项之差严格大于第二参数的平方。",
+          "correspondence": "索引用阈值本身，冻结目标用平方。正数平方与取正平方根给出双向对应。固定 Formal Conjectures 用相邻差，利用递增及差的求和即可双向推出全部有序对条件。其 atTop 最终量词等价于存在实数门槛。",
+          "definitions": "连续素数串是全体素数递增枚举中的连续有限块。Lean 用 Nat.nth Nat.Prime、自然数起始索引及 Fin k 表达该块，用 Real.log 表达自然对数。",
+          "hypotheses": "长度系数和间距参数为独立任取的正实数。充分大门槛可依赖两参数，实数截点越过门槛后可重新选择块。",
+          "reviewer": "site-review-v1kCEaS8Sa9NNG3Pd-IhwFGnKOgGpi1WU7XPRNNots8",
+          "scope": "审核对象是一个闭合 Prop。证明须涵盖任意正参数对和整个充分大尾部。否证须找出同一对正参数，使任意实门槛以上均存在一个截点，届时每段连续素数串都违反至少一项要求。",
+          "source_statement": "埃尔德什 1955 年《Some problems on the distribution of prime numbers》印刷第 7 页脚注区前以 One final problem 开头的末段。对任给的两个常数和每个充分大的截点，问能否找到长度严格超出所给对数下界且两两间距严格超过第二常数平方的连续素数串。"
+        },
+        "dependencies": "目标的数学对象由 Mathlib 提供。冻结声明直接定义闭合命题。正式 Lean 验证结论由题仓 CI 的提交对应回执给出。",
+        "domains": "系数、阈值的平方根、截点和门槛属于实数。素数、起点和项数属于自然数，串内位置属于 Fin k。比较截点、长度乘积和间距时使用实数。",
+        "evidence": {
+          "audit_sha256": "5baac74fedf7e2653cdb57636d7e561b7143f46371fe9a639edaacb0eed4a29f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59b126388d231b1d4106845884467cf05321a2d90061339363e15c011f1789e5"
+        },
+        "nonvacuity": "对正系数，长度下界随截点无界增长，截点之后的块不能充作见证。只给定有限个截点或一个小系数均无法覆盖原定量词。",
+        "preparer": "site-publication-63ebb230a5afba6b8cea975c434e842121ee4c95",
+        "reviewer": "site-review-v1kCEaS8Sa9NNG3Pd-IhwFGnKOgGpi1WU7XPRNNots8",
+        "source_sha256": "bd62d7099066bf64caba655899e338ba39fb560bd08240185d2485dce0a32f58",
+        "target_digest": "9c4cd7565f713ce2186232fcdede4a99ad24afd881d2e3e027c48aa6408a7a99"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some problems on the distribution of prime numbers, printed page 7, the final problem before the footnotes. The related references are in footnote 21 on page 8.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proved the small-coefficient case in Theorem 3 of On some applications of Brun’s method. Marco Cugiani gave related chain bounds in Theorem D of Nuovi Risultati sulle « Catene » di Numeri Primi. The Formal Conjectures authors recorded the full proposition and the small-coefficient variant in Lean.",
+        "revision": "63ebb230a5afba6b8cea975c434e842121ee4c95",
+        "sha256": "bd62d7099066bf64caba655899e338ba39fb560bd08240185d2485dce0a32f58"
+      },
+      "state": "ready",
+      "target_digest": "9c4cd7565f713ce2186232fcdede4a99ad24afd881d2e3e027c48aa6408a7a99"
     }
   }
 }
