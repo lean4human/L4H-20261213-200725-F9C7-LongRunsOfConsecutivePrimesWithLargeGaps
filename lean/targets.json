@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-200725-F9C7-LongRunsOfConsecutivePrimesWithLargeGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9c4cd7565f713ce2186232fcdede4a99ad24afd881d2e3e027c48aa6408a7a99",
+      "source": {
+        "revision": "1acb22d1a1424326e01274066d02576f1353f3ad",
+        "path": "README.md",
+        "sha256": "1536733d48fdc5502602db1a6f7841165e47f023af20e23743abe88b9c3717d4",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some problems on the distribution of prime numbers, printed page 7, the final problem before the footnotes. The related references are in footnote 21 on page 8.",
+        "prior_credit": "Paul Erdős proved the small-coefficient case in Theorem 3 of On some applications of Brun’s method. Marco Cugiani gave related chain bounds in Theorem D of Nuovi Risultati sulle « Catene » di Numeri Primi. The Formal Conjectures authors recorded the full proposition and the small-coefficient variant in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every sufficiently large real number $x$, do there exist more than $c_1\\log x$ consecutive primes at most $x$ such that the larger minus the smaller of any two distinct primes in the run is greater than $c_2^2$?",
+          "title": "Erdős Problem 238 on Long Runs of Consecutive Primes with Large Gaps",
+          "value": "The statement fixes the distinction between a length coefficient that may be chosen small after the gap threshold is given and a length coefficient prescribed in advance. It asks whether the longest eligible run, divided by the logarithm of the cutoff, tends to infinity for every fixed positive gap threshold."
+        },
+        "zh": {
+          "statement": "对每个充分大的实数 $x$，是否都存在一段由超过 $c_1\\log x$ 个素数组成的连续素数串，其中每个素数都不超过 $x$，且串中任取两个不同的素数，较大者减较小者都严格大于 $c_2^2$？",
+          "title": "埃尔德什第 238 题：间距超过给定阈值的长连续素数串",
+          "value": "固定任一正间距阈值后，题目询问最长合格素数串的长度除以截点的自然对数是否趋于无穷。形式化保留了原问中长度系数可事先任意指定的要求。"
+        }
+      }
+    }
+  }
 }
